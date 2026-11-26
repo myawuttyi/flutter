@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI/UX Design Pipeline & Dev Handover Master Guide</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --code-bg: #1e293b;
+      --code-text: #f8fafc;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--text);
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-top: 36px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      font-size: 1rem;
+      color: var(--text);
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: var(--text-muted);
+    }
+
+    .pipeline-flow {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 16px;
+      border-radius: var(--radius);
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    ol, ul {
+      margin-bottom: 20px;
+      padding-left: 24px;
+      color: var(--text-muted);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    pre {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 18px;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      font-family: "Fira Code", Monaco, Consolas, "Courier New", monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    code {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+      .container {
+        padding: 20px;
+      }
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>UI/UX Design Pipeline &amp; Dev Handover Master Guide</h1>
+
+    <!-- 1. Core Pipeline -->
+    <h2>1. Executive Summary &amp; Core Pipeline</h2>
+    <div class="pipeline-flow">
+      User Requirements &rarr; User Flow &rarr; Lo-Fi Wireframe &rarr; Hi-Fi Design System &rarr; Dev Handover
+    </div>
+    <ol>
+      <li><strong>User Requirements:</strong> Defining target users, pain points, core business features, aesthetic goals (Feminine Rose-Pink &amp; Soft-Lavender boutique identity), and technical constraints (Flutter Clean Architecture + BLoC + Dio).</li>
+      <li><strong>User Flow Diagramming:</strong> Mapping logical navigation paths, user decision points, category/search filtering, and screen transitions before visual design.</li>
+      <li><strong>Low-Fidelity (Lo-Fi) Wireframing:</strong> Drafting grayscale structural layouts (Greeting AppBar, Pill Search Bar, Promo Banner, Horizontal Category Chips, 2-Column Product Grid, Quick-View Bottom Sheet) to validate information architecture without visual distractions.</li>
+      <li><strong>High-Fidelity (Hi-Fi) Design:</strong> Building production-ready interfaces in Figma utilizing auto-layout, design tokens, responsive breakpoints, frosted glassmorphism, and interactive state variants.</li>
+      <li><strong>Dev Handover &amp; Documentation:</strong> Translating visual designs into actionable specifications, tokens (<code>app_colors.dart</code>, <code>app_theme.dart</code>), BLoC state matrices, and asset pipelines for software engineers.</li>
+    </ol>
+
+    <!-- 2. SDLC & Sequence Diagram Alignment -->
+    <h2>2. SDLC &amp; Sequence Diagram Alignment</h2>
+    <p>When translating <strong>User Requirements</strong> to <strong>UI State Flows</strong>, UI/UX designers must align screen states directly with technical sequence diagrams:</p>
+    <pre><code>[User Action] ──► (Frontend UI) ──► [BLoC Event] ──► (ProductBloc / Repo) ──► [Dio API Request]
+                                                                                     │
+[Render State] ◄── (BlocBuilder) ◄── [ProductState] ◄── (ProductModel) ◄──────────────┘</code></pre>
+
+    <h3>Mapping Matrix: API Sequence vs UI States</h3>
+    <ul>
+      <li><strong>Request Trigger:</strong> Category Chips, Search Bar Input, Pull-to-Refresh, Retry CTA (<code>LoadProductsEvent</code>, <code>SelectCategoryEvent</code>, <code>SearchProductsEvent</code>).</li>
+      <li><strong>In-Flight State:</strong> 2-Column Pulsing Blush-Pink Shimmer Skeleton Loaders (<code>ProductLoading</code>).</li>
+      <li><strong>Success State:</strong> 2-Column <code>GridView.builder</code> of <code>ProductCard</code> items, Live Cart Badge Counter, Floating Toast Notification (<code>ProductLoaded</code> / <code>status: 200</code>).</li>
+      <li><strong>Empty State:</strong> Aesthetic Empty Card with <code>"Show All Darlings ✨"</code> Filter Reset Button (<code>ProductEmpty</code>).</li>
+      <li><strong>Failure / Edge Case:</strong> Error Card with Inline Failure Message and Rose Pink <code>"Retry ✨"</code> Button (<code>ProductError</code> / <code>status: 4xx / 5xx</code>).</li>
+    </ul>
+
+    <!-- 3. User Flow Standard Specifications -->
+    <h2>3. User Flow Standard Specifications</h2>
+    <p>User flow diagrams structure the software architecture prior to layout sketching.</p>
+    
+    <h3>Standard Flowchart Symbols &amp; Syntax</h3>
+    <ul>
+      <li><strong>Oval / Rounded Pill (<code>Start / End</code>):</strong> Indicates application entry point (e.g., <code>Launch App</code>) or terminal state (e.g., <code>Order Completed</code>).</li>
+      <li><strong>Rectangle (<code>Screen / Page</code>):</strong> Represents a specific UI view (e.g., <code>Home Screen</code>, <code>Quick-View Bottom Sheet</code>).</li>
+      <li><strong>Diamond (<code>Decision Point</code>):</strong> Evaluates logical branching or state checks (e.g., <code>API Response Success?</code> &rarr; <code>Yes / No</code>).</li>
+      <li><strong>Parallelogram (<code>Data Input / Output</code>):</strong> Highlights user input fields or data payloads (e.g., <code>Search Query Input</code>, <code>Category Filter</code>).</li>
+      <li><strong>Arrow (<code>User Action / Direction</code>):</strong> Denotes user interactions, gestures, or automatic screen transitions.</li>
+    </ul>
+
+    <h3>E-Commerce Flow Architecture Example</h3>
+    <pre><code>( Launch App )
+      │
+      ▼
+[ Home Screen ] ────► [ Search / Category Chips ] ────► [ 2-Column Product Grid ]
+                                                                   │
+                                                       (Tap Product Card)
+                                                                   │
+                                                                   ▼
+                                                     [ Quick-View Bottom Sheet ]
+                                                                   │
+                                                           (Add to Bag CTA)
+                                                                   │
+                                                                   ▼
+                                                      [ Update Cart Badge Count ]
+                                                                   │
+                                                             (Checkout CTA)
+                                                                   │
+                                                                   ▼
+                                                        ◇ Is Authenticated? ◇
+                                                         /                 \
+                                                  (No)  /                   \ (Yes)
+                                                       ▼                     ▼
+                                             [ Login / Register ] ──► [ Checkout Screen ]</code></pre>
+
+    <!-- 4. Design System Architecture -->
+    <h2>4. Design System Architecture &amp; Variables</h2>
+    <p>To maintain a developer-friendly Figma structure, design variables must follow a <strong>Two-Tier Token System</strong> mapping directly to CSS Custom Properties, Tailwind CSS config, or Flutter <code>AppColors</code> constants.</p>
+
+    <div class="pipeline-flow">
+      [ Primitive Value ] &rarr; [ Semantic Design Token ] &rarr; [ UI Component Usage ]
+    </div>
+
+    <h3>Variable Naming Standards</h3>
+    <h4>1. Color Tokens (<code>lib/constants/app_colors.dart</code>)</h4>
+    <ul>
+      <li><strong>Primitives (Base Scale):</strong> <code>rose/500 (#EC4899)</code>, <code>lavender/500 (#A855F7)</code>, <code>blush/50 (#FFF8FA)</code>, <code>petal/200 (#FBCFE8)</code>, <code>plum/950 (#1E1B4B)</code></li>
+      <li><strong>Semantic Tokens:</strong>
+        <ul>
+          <li><code>color/brand/primary</code> &rarr; Aliased to <code>rose/500 (#EC4899)</code> (<code>AppColors.primaryRose</code>)</li>
+          <li><code>color/brand/secondary</code> &rarr; Aliased to <code>lavender/500 (#A855F7)</code> (<code>AppColors.secondaryLavender</code>)</li>
+          <li><code>color/bg/canvas</code> &rarr; Aliased to <code>blush/50 (#FFF8FA)</code> (<code>AppColors.backgroundBlush</code>)</li>
+          <li><code>color/bg/surface</code> &rarr; Aliased to <code>white (#FFFFFF)</code> (<code>AppColors.cardSurface</code>)</li>
+          <li><code>color/border/default</code> &rarr; Aliased to <code>petal/200 (#FBCFE8)</code> (<code>AppColors.cardBorder</code>)</li>
+          <li><code>color/text/primary</code> &rarr; Aliased to <code>plum/950 (#1E1B4B)</code> (<code>AppColors.textPrimary</code>)</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h4>2. Spacing &amp; Radius Tokens (8-Point System + Aesthetic Curves)</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Token Name</th>
+          <th>Value (px)</th>
+          <th>Rem Equivalent</th>
+          <th>CSS Output Mapping</th>
+          <th>Flutter Token Mapping</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>spacing/xs</code></td>
+          <td>4px</td>
+          <td>0.25rem</td>
+          <td><code>var(--spacing-xs)</code></td>
+          <td><code>SizedBox(height: 4)</code></td>
+        </tr>
+        <tr>
+          <td><code>spacing/sm</code></td>
+          <td>8px</td>
+          <td>0.5rem</td>
+          <td><code>var(--spacing-sm)</code></td>
+          <td><code>SizedBox(height: 8)</code></td>
+        </tr>
+        <tr>
+          <td><code>spacing/md</code></td>
+          <td>16px</td>
+          <td>1.0rem</td>
+          <td><code>var(--spacing-md)</code></td>
+          <td><code>SizedBox(height: 16)</code></td>
+        </tr>
+        <tr>
+          <td><code>spacing/lg</code></td>
+          <td>24px</td>
+          <td>1.5rem</td>
+          <td><code>var(--spacing-lg)</code></td>
+          <td><code>SizedBox(height: 24)</code></td>
+        </tr>
+        <tr>
+          <td><code>radius/card</code></td>
+          <td>20px</td>
+          <td>1.25rem</td>
+          <td><code>var(--radius-card)</code></td>
+          <td><code>AppColors.cardRadius (20.0)</code></td>
+        </tr>
+        <tr>
+          <td><code>radius/banner</code></td>
+          <td>22px</td>
+          <td>1.375rem</td>
+          <td><code>var(--radius-banner)</code></td>
+          <td><code>AppColors.bannerRadius (22.0)</code></td>
+        </tr>
+        <tr>
+          <td><code>radius/search</code></td>
+          <td>30px</td>
+          <td>1.875rem</td>
+          <td><code>var(--radius-search)</code></td>
+          <td><code>AppColors.searchBarRadius (30.0)</code></td>
+        </tr>
+        <tr>
+          <td><code>radius/sheet</code></td>
+          <td>32px</td>
+          <td>2.0rem</td>
+          <td><code>var(--radius-sheet)</code></td>
+          <td><code>AppColors.bottomSheetRadius (32.0)</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 5. Figma Auto-Layout to Flexbox Mapping -->
+    <h2>5. Figma Auto-Layout to Flexbox &amp; Flutter Mapping</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Figma Auto-Layout Setting</th>
+          <th>CSS Flexbox / Grid Equivalent</th>
+          <th>Flutter Equivalent</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vertical Direction</strong></td>
+          <td><code>flex-direction: column</code></td>
+          <td><code>Column()</code></td>
+        </tr>
+        <tr>
+          <td><strong>Horizontal Direction</strong></td>
+          <td><code>flex-direction: row</code></td>
+          <td><code>Row()</code></td>
+        </tr>
+        <tr>
+          <td><strong>Hug Contents</strong></td>
+          <td><code>width: fit-content</code></td>
+          <td><code>MainAxisSize.min</code></td>
+        </tr>
+        <tr>
+          <td><strong>Fill Container</strong></td>
+          <td><code>width: 100% / flex: 1</code></td>
+          <td><code>Expanded() / Flexible()</code></td>
+        </tr>
+        <tr>
+          <td><strong>Gap</strong></td>
+          <td><code>gap: var(--spacing-md)</code></td>
+          <td><code>SizedBox(width/height)</code></td>
+        </tr>
+        <tr>
+          <td><strong>2-Column Product Grid</strong></td>
+          <td><code>grid-template-columns: repeat(2, 1fr)</code></td>
+          <td><code>GridView.builder(crossAxisCount: 2)</code></td>
+        </tr>
+        <tr>
+          <td><strong>Frosted Glass Blur</strong></td>
+          <td><code>backdrop-filter: blur(10px)</code></td>
+          <td><code>ClipOval + BackdropFilter(ImageFilter.blur)</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 6. Developer Handover Protocol -->
+    <h2>6. Developer Handover Protocol &amp; Specs</h2>
+    <ul class="checklist">
+      <li><input type="checkbox" checked> <strong>Variables &amp; Tokens:</strong> All colors, gaps, padding, and font styles are bound to global variables (<code>AppColors</code> &amp; <code>AppTheme</code>).</li>
+      <li><input type="checkbox" checked> <strong>Auto-Layout Verification:</strong> No fixed-frame dimensions exist on text wrappers or responsive cards.</li>
+      <li><input type="checkbox" checked> <strong>Component Variants:</strong> UI elements contain state variants (<code>Default</code>, <code>Selected</code>, <code>Favorited</code>, <code>Disabled</code>, <code>Focus</code>).</li>
+      <li><input type="checkbox" checked> <strong>Clean Architecture &amp; BLoC Rules:</strong> Zero direct Dio API calls in <code>lib/ui/</code>; <code>DioClient</code> &amp; <code>ProductRepository</code> are injected in <code>main.dart</code> with initial <code>..add(const LoadProductsEvent())</code>.</li>
+      <li><input type="checkbox" checked> <strong>Edge Cases Covered:</strong> Screen layouts for <code>ProductEmpty</code>, <code>ProductError</code> (with Retry CTA), and <code>ProductLoading</code> (Shimmer Skeleton) are explicitly designed.</li>
+      <li><input type="checkbox" checked> <strong>Interactive Quick-View Added:</strong> Tapping a <code>ProductCard</code> opens the rounded modal bottom sheet (<code>radius: 32px</code>).</li>
+    </ul>
+
+    <h3>Sample Developer Annotation Code (CSS / Flutter Variables Output)</h3>
+    <pre><code>/* Component: Aesthetic Product Card (lib/ui/widgets/product_card.dart) */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-sm);                      /* 8px */
+  background-color: var(--color-bg-surface);       /* #FFFFFF */
+  border-radius: var(--radius-card);               /* 20px */
+  border: 1.3px solid var(--color-border-default); /* #FBCFE8 */
+  box-shadow: 0 8px 18px rgba(236, 72, 153, 0.10); /* Color(0x1AEC4899) */
+}
+
+.product-price {
+  color: var(--color-brand-primary);               /* #EC4899 */
+  font-size: 16px;
+  font-weight: 800;
+}</code></pre>
+
+  </div>
+
+</body>
+</html>
